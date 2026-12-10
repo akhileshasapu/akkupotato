@@ -1,0 +1,40 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+*.tsbuildinfo
+
+# Local-only backups and Codex workspace metadata
+/unwanted/
+/.agents/
+/private-media-source/
+
+# Local secrets should stay out of GitHub
+.env
+.env.*
+!.env.example
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Personal photos, videos and album text: never commit them. Only the encrypted
+# copies in public/vault are published.
+my files/
+private/

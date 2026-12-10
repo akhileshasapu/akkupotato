@@ -1,0 +1,339 @@
+@import "tailwindcss";
+
+@theme {
+  --font-nunito: 'Nunito', sans-serif;
+  --font-caveat: 'Caveat', cursive;
+
+  --color-amethyst: #9D7FE8;
+  --color-rose-quartz: #FFA8C5;
+  --color-champagne-gold: #F4D9A0;
+  --color-sapphire-shimmer: #6FA8FF;
+}
+
+/* Base Body Styles */
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  font-family: var(--font-nunito);
+  background-color: #0A1128;
+}
+
+/* Animations */
+
+/* Teddy Bear Bobbing */
+@keyframes teddyBob {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(3deg);
+  }
+}
+
+.animate-teddy-bob {
+  animation: teddyBob 3s ease-in-out infinite;
+}
+
+/* Panda Swaying on Bamboo */
+@keyframes pandaSway {
+  0%, 100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+.animate-panda-sway {
+  animation: pandaSway 4s ease-in-out infinite;
+  transform-origin: 20px 20px; /* Pivots near the hands/grip */
+}
+
+/* Background Glitter Twinkling */
+@keyframes glitterTwinkle {
+  0%, 100% {
+    opacity: 0.1;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translateY(-10px);
+  }
+}
+
+/* Floating Glitter Dust around Polaroid */
+@keyframes glitterFloat {
+  0% {
+    transform: translate(0, 0) scale(0.6);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(var(--dx, 20px), var(--dy, -40px)) scale(1);
+    opacity: 0;
+  }
+}
+
+.animate-glitter-float {
+  animation: glitterFloat var(--duration, 5s) ease-in-out infinite var(--delay, 0s);
+}
+
+/* Wrong Passcode Shake */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  15%, 45%, 75% { transform: translateX(-8px); }
+  30%, 60%, 90% { transform: translateX(8px); }
+}
+
+.animate-shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+/* Ribbon Sparkles Twinkle */
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.animate-twinkle {
+  animation: twinkle var(--duration, 2s) ease-in-out infinite var(--delay, 0s);
+}
+
+/* Photo Shimmer Sweep */
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-150%) skewX(-30deg);
+  }
+  37.5% {
+    transform: translateX(150%) skewX(-30deg);
+  }
+  100% {
+    transform: translateX(150%) skewX(-30deg);
+  }
+}
+
+.animate-shimmer-sweep {
+  animation: shimmerSweep 8s ease-in-out infinite;
+}
+
+/* Keypad Sparkle Burst */
+@keyframes sparkleBurst {
+  0% {
+    transform: translate(0, 0) scale(0.2);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--sdx, 30px), var(--sdy, -30px)) scale(1.2);
+    opacity: 0;
+  }
+}
+
+.animate-sparkle-burst {
+  animation: sparkleBurst var(--sdur, 0.45s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* Ambient Breathing Pulsing Glow Orbs */
+@keyframes orbPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.06;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.1;
+  }
+}
+
+.animate-orb-pulse {
+  animation: orbPulse 22s ease-in-out infinite;
+}
+
+/* Button Entrance Animation */
+@keyframes btnEntrance {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-btn-entrance {
+  animation: btnEntrance 600ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Heartbeat Animation for HeartMenu */
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+.animate-heartbeat {
+  animation: heartbeat 2s ease-in-out infinite;
+}
+
+/* Orbit / Float Stars Animation */
+@keyframes orbitFloat {
+  0% {
+    transform: translate(0, 0) scale(0.6);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(var(--dx, 0px), var(--dy, -50px)) scale(1.2);
+    opacity: 0;
+  }
+}
+
+.animate-orbit-float {
+  animation: orbitFloat var(--duration, 4s) ease-out infinite var(--delay, 0s);
+}
+
+/* Button Shimmer Sweep: active for 3s, pauses for 3s (total 6s) */
+@keyframes btnShimmerSweep {
+  0% {
+    transform: translateX(-150%) skewX(-30deg);
+  }
+  50% {
+    transform: translateX(150%) skewX(-30deg);
+  }
+  100% {
+    transform: translateX(150%) skewX(-30deg);
+  }
+}
+
+.animate-btn-shimmer {
+  animation: btnShimmerSweep 6s ease-in-out infinite;
+}
+
+/* Accessibility: Support prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-delay: 0s !important;
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  .animate-teddy-bob,
+  .animate-panda-sway,
+  .animate-glitter-float,
+  .animate-twinkle,
+  .animate-shimmer-sweep,
+  .animate-sparkle-burst,
+  .animate-orb-pulse,
+  .glitter-speck,
+  .animate-btn-entrance,
+  .animate-heartbeat,
+  .animate-orbit-float,
+  .animate-btn-shimmer {
+    animation: none !important;
+    transform: none !important;
+    opacity: 0.5 !important;
+  }
+
+  /* Hide high-movement specks completely */
+  .glitter-dust-particle,
+  .sparkle-particle {
+    display: none !important;
+  }
+
+  /* Hide only the decorative entrance background; keep chosen video memories playable. */
+  .ambient-background-video {
+    display: none !important;
+  }
+  
+  /* Fallback to static background gradient for reduced motion */
+  .reduced-motion-bg {
+    background: linear-gradient(135deg, #0A1128 0%, #1C2541 100%) !important;
+  }
+}
+
+/* Custom Scrollbar Utilities */
+.album-photo-jiggle,
+.video-keepsake-jiggle {
+  animation: videoKeepsakeJiggle 5.8s ease-in-out infinite;
+  transform-origin: center 58%;
+}
+
+.album-photo-jiggle:nth-child(4n + 1) {
+  --keepsake-tilt: -2.2deg;
+}
+
+.album-photo-jiggle:nth-child(4n + 2) {
+  --keepsake-tilt: 1.8deg;
+}
+
+.album-photo-jiggle:nth-child(4n + 3) {
+  --keepsake-tilt: -1.4deg;
+}
+
+.album-photo-jiggle:nth-child(4n) {
+  --keepsake-tilt: 2.1deg;
+}
+
+.video-keepsake-jiggle:nth-child(3n + 1) {
+  --keepsake-tilt: -3deg;
+}
+
+.video-keepsake-jiggle:nth-child(3n + 2) {
+  --keepsake-tilt: 2.4deg;
+}
+
+.video-keepsake-jiggle:nth-child(3n) {
+  --keepsake-tilt: -1.8deg;
+}
+
+@keyframes videoKeepsakeJiggle {
+  0%, 78%, 100% { translate: 0 0; rotate: var(--keepsake-tilt); }
+  82% { translate: 0 -2px; rotate: calc(var(--keepsake-tilt) + 1.2deg); }
+  86% { translate: 0 1px; rotate: calc(var(--keepsake-tilt) - 1deg); }
+  90% { translate: 0 -1px; rotate: calc(var(--keepsake-tilt) + 0.6deg); }
+  94% { translate: 0 0; rotate: var(--keepsake-tilt); }
+}
+
+/* Custom Scrollbar Utilities */
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+}
+.no-scrollbar {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+
+/* Custom Vintage Scrollbar for Letter Modal text container */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(245, 230, 200, 0.2);
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(185, 28, 28, 0.35);
+  border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(185, 28, 28, 0.65);
+}
+
